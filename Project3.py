@@ -298,20 +298,22 @@ def balance():
     print(balanced)
 #Binary file manipulation for storage and accessing of matrices
 import pickle
+path = 'matrix.dat'
 try:
-    f=open('C:\\Users\\tanus\\OneDrive\\Desktop\\IIT\\comp\\matrix.dat','rb')
+    with open(path, 'rb') as f:
+        d = pickle.load(f)
 except FileNotFoundError:
-    f=open('C:\\Users\\tanus\\OneDrive\\Desktop\\IIT\\comp\\matrix.dat','r')
-try:
-    d=pickle.load(f)
+    with open(path, 'wb'):
+        pass
+    d = {}
 except EOFError:
-    d={}
+    d = {}
 def save(m):
     hl=input("Would you like to save the matrix?(y/n):")
     if hl=='y':
         name=input("Enter the name of the matrix: ")
         d[name]=m
-        f=open('C:\\Users\\tanus\\OneDrive\\Desktop\\IIT\\comp\\matrix.dat','wb')
+        f=open(path,'wb')
         pickle.dump(d,f)
         f.close()
 def access(m):
@@ -461,7 +463,7 @@ while True:
         balance()
     elif Job==6:
         import mysql.connector
-        conn = mysql.connector.connect(host='localhost', password='mathanos', user='root')
+        conn = mysql.connector.connect(host='localhost', password='', user='root')
         if conn.is_connected():
             print("Connection established...")
         c=conn.cursor()
